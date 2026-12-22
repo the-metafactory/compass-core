@@ -36,9 +36,9 @@
 #     `{ trigger }[]`, read only by `arc info`'s printer — never by the
 #     linker. Both are gone rather than reshaped: a declaration whose only
 #     effect is to make a reader believe an install happened is worse than
-#     silence. claude/skills/governance, claude/skills/plan-breakdown and
-#     claude/agents/governance.md now reach ~/.claude through `provides.files`
-#     below — a key arc DOES honor,
+#     silence. claude/skills/governance, claude/skills/plan-breakdown,
+#     claude/skills/rulings and claude/agents/governance.md now reach
+#     ~/.claude through `provides.files` below — a key arc DOES honor,
 #     for every package type (arc v0.45.0: src/lib/artifact-installer.ts:324,
 #     the type-agnostic provides.files pass, arc#84) — an install-time
 #     symlink, declared, not a manual copy.
@@ -77,7 +77,7 @@ type: governance
 tier: official
 description: >-
   Reusable governance engine for Claude Code projects — SOPs, validators,
-  governance + plan-breakdown skills, governance subagent, CLAUDE.md
+  governance + plan-breakdown + rulings skills, governance subagent, CLAUDE.md
   template. arc install fetches the package; install it into a repo with
   `bun <store-path>/engine/install.ts <your-repo> [--with-ci]`.
 author:
@@ -88,7 +88,7 @@ license: MIT
 
 # Install-time drops (arc#361): arc symlinks each source to its target via the
 # type-agnostic provides.files pass, honored for every package type since
-# v0.45.0 (arc: src/lib/artifact-installer.ts:324, arc#84). These three entries
+# v0.45.0 (arc: src/lib/artifact-installer.ts:324, arc#84). These four entries
 # are the ONLY things arc installs from this package.
 provides:
   files:
@@ -96,6 +96,8 @@ provides:
       target: ~/.claude/skills/Governance
     - source: claude/skills/plan-breakdown
       target: ~/.claude/skills/plan-breakdown
+    - source: claude/skills/rulings
+      target: ~/.claude/skills/rulings
     - source: claude/agents/governance.md
       target: ~/.claude/agents/governance.md
 
