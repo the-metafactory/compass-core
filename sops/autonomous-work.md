@@ -9,7 +9,7 @@
 
 ## Activation
 
-Activate **only** when the principal delegates a body of work with explicit unattended authority — e.g. *"drive this through, I'm going to bed"*, *"do this autonomously"*, *"keep going until it's merged"*. The grant is **scoped to the work named**. It is not a licence to invent new scope, flip safety toggles, or take destructive/outward-facing actions the principal did not authorise (see [§5 Discipline rails](#5-discipline-rails)).
+Activate **only** when the principal delegates a body of work with explicit unattended authority — e.g. *"drive this through, I'm going to bed"*, *"do this autonomously"*, *"keep going until it's merged"*. The work is done under the principal's delegated authority, **scoped to the work named**. It is not a licence to invent new scope, flip safety toggles, or take destructive/outward-facing actions the principal did not authorise (see [§5 Discipline rails](#5-discipline-rails)).
 
 ## Pre-flight
 
@@ -92,6 +92,8 @@ When the principal returns (or the queue drains), post a single handover to the 
 - **Held:** what was deliberately *not* done and why (the HOLDs, deferrals).
 - **Escalations:** anything waiting on a principal decision, with the options.
 - **In-flight:** agents still running, what they're on.
+
+During an unattended run, every decision the agent needs is recorded as an open ruling for the principal to review.
 
 The principal should be able to reconstruct the whole night from that one message without reading the transcript.
 
