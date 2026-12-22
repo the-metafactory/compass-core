@@ -81,6 +81,22 @@ All of [`autonomous-work.md` §5](./autonomous-work.md#5-discipline-rails) apply
 - **A held action you *narrated as ready* is still held.** "Ready to deploy — your nod?" is the post. Running the deploy is not, until the nod arrives.
 - **Stop after two rounds** applies here too — see [`autonomous-work.md` § 5](./autonomous-work.md#5-discipline-rails): two `changes-requested` rounds on one PR and the main session decides (re-plan / split / bring to the principal) before dispatching a third fix.
 
+### Sync state: the task list is the principal's surface
+
+[`autonomous-work.md` §1](./autonomous-work.md#1-the-loop-per-slice) step 7 holds here too: *the task list must always reflect reality*. An attended session drifts faster than an unattended one, because there is no merge to hang the update on and the principal steers from the list while the work runs.
+
+- **Update it in the same turn in which state changes:** a sub-agent dispatched or reported back, a PR opened, reviewed or merged, a ruling received, a hold added or lifted. After a context compaction, reconcile the list before anything else.
+- **Before ending a turn, compare the list with what the turn did.** Do not wait to be asked, and do not wait for the harness's reminder.
+- **The list has a shape:**
+  - `in_progress` only for what an agent is working on right now, never for "started once".
+  - An item that waits on the principal says so in its first word and names the one action.
+  - A held item names what holds it, and carries `blockedBy` when that is another item.
+  - A finished item is removed once the unit of work it belonged to is on the forge. The record is the issue or the PR, not the list.
+  - Parked work is one item that says to re-read the state before resuming.
+- **Tick the issue or plan checkbox too**, both, every time.
+
+A list that is only written when a plan is made is stale by the second slice. A rule alone has not kept it current in practice; where the substrate offers a turn-end hook, pair this rule with one.
+
 ---
 
 *This SOP applies to any project that adopts compass-core. Channels, the default branch, and the deploy command are configurable; the narration honesty rules in §5 and the rails in §6 are not.*

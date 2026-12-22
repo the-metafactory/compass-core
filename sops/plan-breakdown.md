@@ -78,6 +78,8 @@ Turn the sub-issues into an ordered wave plan and post it as a comment **on the 
 
 Name the **holds** in the wave plan itself: infrastructure standups, production deploys, live-config edits, posture flips — anything that stays with the principal, listed so no executor "helpfully" does it.
 
+**Keep the mirror true.** The wave table on the epic and its mirror in the session task list are updated in the same turn as every state change: a slice dispatched, a PR opened or merged, a hold lifted, a ruling. The mirror also lists what waits on the principal (merges, decisions, a hold only they can lift), not only what the agents do. Its shape is in [`in-session-dev-loop.md` §6](./in-session-dev-loop.md#sync-state-the-task-list-is-the-principals-surface).
+
 ## Phase 4 — Execute: hand the waves to the dev loop
 
 Run [`autonomous-work.md`](./autonomous-work.md) (unattended) or [`in-session-dev-loop.md`](./in-session-dev-loop.md) (principal present). Breakdown-specific parameters:
