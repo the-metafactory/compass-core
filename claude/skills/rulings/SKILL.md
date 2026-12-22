@@ -1,6 +1,6 @@
 ---
 name: rulings
-description: Put the principal's open rulings to him through the AskUserQuestion wizard, four questions a page, recommendation first, then record each answer where the question lives. USE WHEN the user says "rulings", "/rulings", "run the rulings past me", "ask me the open questions", "what needs my decision".
+description: Put the principal's open rulings to them through the AskUserQuestion wizard, four questions a page, recommendation first, then record each answer where the question lives. USE WHEN the user says "rulings", "/rulings", "run the rulings past me", "ask me the open questions", "what needs my decision".
 ---
 
 # /rulings — open decisions, through the wizard
