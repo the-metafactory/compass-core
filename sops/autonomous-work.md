@@ -27,7 +27,7 @@ If you cannot name what is held, re-read the principal's instruction before star
 
 Ground truth → build → review → gate → merge → report → sync → next.
 
-1. **Scope from ground truth.** Pick the next **unblocked** slice from the task list / ready queue / issue dependency order. Never work blocked slices or invent slices not in the plan. "Do the rest" means finish the named scope, not expand it.
+1. **Scope from ground truth.** Pick the next **unblocked** slice from the task list / ready queue / issue dependency order. Never invent slices not in the plan, and never work a slice whose need does not exist yet. A slice whose need is built but not merged can start: see [Keep the work moving](#keep-the-work-moving). "Do the rest" means finish the named scope, not expand it.
 2. **Build in isolation.** Spawn a **worktree-isolated** sub-agent per slice (see [`worktree-discipline.md`](./worktree-discipline.md)). Tests first; the branch must come back gate-clean. Parallel agents must touch **non-overlapping files**. The brief points at `sops/dev-pipeline.md`'s **Detector-driven changes** section: a change made only to quiet a scanner is refused, and every red met gets reported back for the PR's *Detector hits* section.
 3. **Review proportional to risk.**
    - **Before the review:** a fresh-context sub-agent runs the **Check before review** (`sops/dev-pipeline.md`), and what it finds is fixed first.
@@ -37,7 +37,19 @@ Ground truth → build → review → gate → merge → report → sync → nex
 5. **Merge.** Squash (`gh pr merge --squash --delete-branch`); remove the worktree. A change that needs a person's approval (**Check before review**, question 9) waits for it.
 6. **Report.** Post a **one-liner** to the team channel (`{{config:channels.team|}}`): verdict + counts + deep link. The full review/decision output goes to the PR or issue — the durable record lives on the git host; the channel carries the pointer, not the prose.
 7. **Sync state.** Tick the task list **and** the issue/plan checkbox — both, every time. The task list must always reflect reality; no stale "in-progress" on finished work.
-8. **Next slice.** Repeat until the queue is drained or a hold/escalation stops you.
+8. **Next slice.** Repeat until the queue is drained, or until every slice left waits on a hold or an escalation. One slice that waits does not stop the loop.
+
+### Keep the work moving
+
+The orchestrator's main purpose is that work moves through the pipeline. Building, reviewing and merging are how; a session that only guards the gates has not done its job.
+
+- **A wait holds one slice, never the line.** When a slice waits for the principal, a check or another session, step over it and take the next one in the same turn.
+- **Build on what waits.** "Blocked by" means that the code is missing, not that it is not on `{{config:org.default_branch}}` yet. A slice that needs a waiting one starts from that one's branch, and its brief names the base. Finished slices that belong together are joined on a shared branch, each reviewed before it joins. The principal's approval of the whole is still needed before it is merged.
+- **At every look, ask what stands still, why, and what would move it.** "Nothing has changed" is a finding to act on, not a result to report. A look ends with something started, or with the reason why nothing can be, slice by slice.
+- **Fill a free place in the same turn.** When a sub-agent reports back, dispatch what follows from its report first (review, fixes, merge), then the next slice, within the cap of [§4](#4-parallelism).
+- **Before the principal leaves, look for the one thing that would stop the rest.** A single approval that everything hangs on is settled while they are there, or the run is planned round it.
+- **Ask for few, whole things.** One approval for a finished piece of work, not one for each part, and none for work whose known gaps are still open: closing them is the next slice.
+- **Moving is not merging past a gate.** The way round a wait is other work, never a way round the reason for it. The review, the checks and [§5](#5-discipline-rails) stand as they are.
 
 ---
 

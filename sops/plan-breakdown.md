@@ -81,7 +81,7 @@ Turn the sub-issues into an ordered wave plan and post it as a comment **on the 
 1. Give each issue the tracker's own "blocked by" link to every issue it waits for. On GitHub: `gh issue edit {N} --add-blocked-by {M}`.
 2. Where the wait is for order alone (rules 1 and 2: the later slice needs nothing the earlier one builds), keep the link and add a line to the later issue's body: `Order only: #12, same file.` A link without that line means a real need (rule 3).
 3. Read the links back: `gh api repos/{owner}/{repo}/issues/{N}/dependencies/blocked_by --jq '.[].html_url'`. They must match the wave plan, and no issue may wait for itself through others.
-4. Write the longest chain of waiting issues into the wave plan, with its order-only steps marked. Those are the steps a different slicing could remove.
+4. Write the longest chain of waiting issues into the wave plan, with its order-only steps marked. Those are the steps a different slicing could remove. Mark also every approval or decision that more than one slice waits for, and what can be built meanwhile (see [`autonomous-work.md` §1](./autonomous-work.md#keep-the-work-moving)).
 
 Name the **holds** in the wave plan itself: infrastructure standups, production deploys, live-config edits, posture flips — anything that stays with the principal, listed so no executor "helpfully" does it.
 
