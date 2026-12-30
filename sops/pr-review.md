@@ -155,7 +155,7 @@ The verdict contract is unchanged in sweep mode: findings still carry the four s
 6. **Post structured comments.** Per-finding inline comments are preferred over a single review essay.
 7. **Resolve to a verdict** using the buckets table in **Severity → Verdict**, and post it with the matching `gh pr review` action. The verdict follows from the findings — it is not a separate judgement call.
 8. **Say why it goes back.** A `changes-requested` review ends with the line `Round: {fault|wording|wish}, question {n}.` It records the reason and does not change the verdict.
-   - The word is the heaviest that is true: `fault` (it does something wrong, or a guard has a gap), `wording` (only a sentence is untrue or unclear), `wish` (it does what the issue asks, and the review asks for more).
+   - The word is the heaviest that is true: `fault` (it does something wrong, or a guard has a gap), `wording` (only a sentence is untrue or unclear), `wish` (it does what the issue asks, and the review asks for more). A missing test, and a detector hit the PR body does not list, are each a `fault`.
    - `{n}` is the question of the **Check before review** (`sops/dev-pipeline.md`, or the project's own list) that would have caught the heaviest finding, or `none`. Example: `Round: fault, question 4.`
 
 ## Custom Review Skill (optional)

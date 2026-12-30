@@ -101,7 +101,7 @@ A check that recomputes the same function from the same inputs and compares the 
 
 Before a change goes to a reviewer, a **fresh-context** helper that wrote none of it goes through nine questions about it. This holds for every change that gets a review. It is meant to find plain faults early; it is not a review and replaces none.
 
-1. **Hand over three things, and no account of the build:** the diff with its PR text, the issue, and the questions below. A project with its own list of questions uses that list instead.
+1. **Hand over three things, and no account of the build:** the diff with its PR text, the issue, and the questions below. A project with its own list of questions uses that list instead, and that list always keeps the question about a person's approval (question 9 below).
 2. **The helper answers every question** with `file:line`, with "nothing found" and what it tried, or with "does not apply" and why. It may search the repository.
 3. **The author fixes what it found before asking for the review.** Anything left open is named in the PR body, with the reason.
 4. **The PR body says it was done**, in one line (see **PR Body** below).
