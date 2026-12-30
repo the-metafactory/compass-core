@@ -31,7 +31,8 @@ SOP: pr-review | PR: {owner/repo}#{N} | Workflow: {Standard/Security/Full}
 7. **Apply the detector-driven-change probe** from `sops/pr-review.md` § Review Procedure — for each *Detector hits* entry, compare the diff to the finding and check `git log -p` over the changed fixture/test files for a rewrite with no behaviour change. Where the issue states a threat model, apply `sops/pr-review.md` § Severity → Verdict § 4 to every finding, not only detector hits — a Compliance blocker below and the confidentiality carve-out are never reclassified by it.
 8. **Categorize each finding** as Blocker / Should-fix / Nit / Known limits, for an issue (`info` — a finding `sops/pr-review.md` § Severity → Verdict § 4 places outside the issue's stated threat model).
 9. **Post structured comments.** Per-finding inline comments are preferred over a single review essay.
-10. **Submit the review** with the appropriate action: approve / request-changes / comment.
+10. **Say why it goes back.** A `changes-requested` review ends with the line `Round: {fault|wording|wish}, question {n}.` It records the reason and does not change the verdict. The word and `{n}` are chosen as `sops/pr-review.md` § Review Procedure says.
+11. **Submit the review** with the appropriate action: approve / request-changes / comment.
 
 ## Output
 
@@ -48,6 +49,7 @@ Known limits, for an issue:
   1. {finding} — {file:line}
 
 Recommendation: {approve / request changes / comment}
+Round: {fault|wording|wish}, question {n}.   (changes-requested only)
 ```
 
 ## Failure Modes
