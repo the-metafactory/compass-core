@@ -1,17 +1,17 @@
 # compass-core
 
-Reusable governance engine for Claude Code projects. Ships SOPs, validators, a governance skill, a governance subagent, and a CLAUDE.md template. Install it into a target repo with `bun engine/install.ts <dir>`, which renders the SOPs against that repo's config; the package itself is distributed via [arc](https://github.com/the-metafactory/arc).
+Reusable governance engine for Claude Code projects. Ships SOPs, validators, four skills, a governance subagent, and a CLAUDE.md template. Install it into a target repo with `bun engine/install.ts <dir>`, which renders the SOPs against that repo's config; the package itself is distributed via [arc](https://github.com/the-metafactory/arc).
 
 > **Status:** v0.5.0 — arc-installable. SOPs are de-metafactorized (Phase B), validators are parameterized via `compass.config.yaml` (Phase C), and the placeholder grammar is consistent end-to-end (Phase D).
 
 ## What you get
 
-Six governance surfaces, all wired to one config:
+Seven governance surfaces. Project-specific values come from one config:
 
 | Surface | Where | What it does |
 |---------|-------|-------------|
 | **Installer** | `engine/install.ts` | Renders the SOPs against a target repo's config and installs them into it |
-| **Skill** | `claude/skills/governance/` | Routes process questions to workflows (e.g., "how do I bump the version?") |
+| **Skills** | `claude/skills/` | `governance`, `plan-breakdown`, `rulings` and `drive`: see [Skills and subagent](#skills-and-subagent) |
 | **Subagent** | `claude/agents/governance.md` | Autonomous governance task execution from another agent |
 | **CLAUDE.md template** | `templates/CLAUDE.md.template` | Standard rules + label table + SOP activation table |
 | **Validators** | `engine/validators/` | CLAUDE.md sections, GitHub label hygiene, and a leak/credential scanner |
@@ -136,10 +136,10 @@ bun <store-path>/engine/install.ts <your-repo> [--with-ci]
 ```
 
 `arc install` **fetches** compass-core into arc's store — engine, standards,
-templates, governance skill. It does not govern a repo, and it no longer writes
-anything into your working directory. `bun engine/install.ts` is the one blessed
-project-install path, and the second line above is not optional if you want a
-repo governed.
+templates, skills — and links the skills and the subagent into `~/.claude`. It does
+not govern a repo, and it no longer writes anything into your working directory.
+`bun engine/install.ts` is the one blessed project-install path, and the second
+line above is not optional if you want a repo governed.
 
 It used to be advertised as an alternative, and it behaved worse than that
 description. arc renders a package's declared templates straight into your
@@ -200,7 +200,21 @@ When no config is present, the validators fall back to sensible defaults:
 
 To customize, set `validators.claude_md.required_sections` and `labels.required.{types,priorities}` in your `compass.config.yaml`.
 
-## Skill / subagent
+## Skills and subagent
+
+| Skill | What it does |
+|-------|--------------|
+| `governance` | Routes process questions to workflows (e.g., "how do I bump the version?") |
+| `plan-breakdown` | Breaks a plan or review into an epic and issues a smaller model can build |
+| `rulings` | Puts the open decisions to the principal, recommendation first, and records the answers |
+| `drive` | Runs the dev loop under delegated authority; `/drive overnight` runs it while the principal is away |
+
+Overnight, `drive` decides by its own recommendation and logs each decision,
+except for what is kept for the principal. A default list always holds. A
+project adds to it, and sets how far deciding goes, in the section "Kept for the
+principal" of its `CLAUDE.md`; `templates/CLAUDE.md.template` has an example.
+The installer does not write that section: in a repo that is already governed,
+copy it in **outside** the compass-core markers.
 
 The governance skill activates on phrases like:
 
@@ -222,7 +236,7 @@ compass-core/
 │   └── compass-governance.yml        # The consumer gate, rendered from templates/ and self-hosted
 ├── claude/
 │   ├── agents/governance.md          # Subagent persona
-│   └── skills/governance/            # Skill + 9 workflows + config schema doc
+│   └── skills/                       # governance (9 workflows + config schema doc), plan-breakdown, rulings, drive
 ├── sops/                             # 12 generic SOPs
 ├── standards/                        # Schemas + scripts (sync-labels.ts) + labels.example.yaml
 ├── templates/                        # CLAUDE.md + arc-manifest templates
@@ -243,9 +257,9 @@ bun install
 bun test
 ```
 
-176 tests covering the config loader (22), the claude-md validator CLI (6), the
-leak-check scanner (33), the install-time renderer (41), the installer CLI (67)
-and the ENGINE_REF pin guard (7).
+The suite covers the config loader, the validators, the install-time renderer,
+the installer CLI, the workflow templates, the ENGINE_REF pin guard, and that
+every shipped skill is declared in `arc-manifest.yaml`.
 
 CI runs the same suite, plus `claude-md-check` and `leak-check` over the
 changed files, on every PR and every push to `main`

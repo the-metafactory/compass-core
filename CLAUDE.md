@@ -1,11 +1,12 @@
 # compass-core — Reusable Governance Engine
 
-Reusable governance engine for Claude Code projects. Ships SOPs, validators, a governance skill, a governance subagent, and a CLAUDE.md template — installable into any repo via [arc](https://github.com/the-metafactory/arc).
+Reusable governance engine for Claude Code projects. Ships SOPs, validators, four skills, a governance subagent, and a CLAUDE.md template — installable into any repo via [arc](https://github.com/the-metafactory/arc).
 
 ## Architecture
 
 - `claude/agents/` — Governance subagent persona (markdown definition)
 - `claude/skills/governance/` — Governance skill: SKILL.md routing + workflow files
+- `claude/skills/plan-breakdown/`, `claude/skills/rulings/`, `claude/skills/drive/` — One SKILL.md each: breaking a plan down into issues, asking the principal their open decisions, driving work under delegated authority
 - `sops/` — Standard operating procedures (generic, parameterizable via `compass.config.yaml`)
 - `standards/` — Schemas (label shape, required-section shape) and helper scripts
 - `templates/` — File templates for new repos (CLAUDE.md, arc-manifest.yaml)

@@ -3,7 +3,7 @@
   "version": "0.7.0",
   "private": true,
   "type": "module",
-  "description": "Reusable governance engine for Claude Code projects — SOPs, validators, governance skill + subagent, CLAUDE.md template",
+  "description": "Reusable governance engine for Claude Code projects — SOPs, validators, skills, governance subagent, CLAUDE.md template",
   "scripts": {
     "test": "bun test",
     "validate:claude-md": "bun engine/validators/claude-md-check.ts",

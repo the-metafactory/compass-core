@@ -18,6 +18,13 @@
 
 <!-- inject:after:critical-rules -->
 
+## Kept for the principal
+
+What only the principal decides or does in this repository while work runs unattended (`{{template:sops_path}}/autonomous-work.md`, "Decide, do not wait"). The default list in section 2 of the `/drive` skill always holds. This section adds to it and takes nothing off it. A change to this section needs the principal's approval.
+
+- **Level:** strict. <!-- strict: decide within the approved specs, principles and policies, never change them. open: decide the design and the scope of the work named too. The kept list holds at both levels. -->
+- **Also kept here:** nothing yet. <!-- For example: the price list; the public API; anything under legal/. Or name the file that holds this project's rules. -->
+
 ## GitHub Labels
 
 This repo uses the standard label set defined in `{{config:labels.source}}`. Do not create ad-hoc labels.
