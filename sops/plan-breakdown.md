@@ -76,6 +76,13 @@ Turn the sub-issues into an ordered wave plan and post it as a comment **on the 
 2. **Trust-path serialization:** auth, signing, crypto, key-material, and boot-gate slices never run concurrently with each other, and each gets the adversarial review lane (see [`autonomous-work.md` §2](./autonomous-work.md#2-scaling-review-to-the-ask)).
 3. **Dependency order:** a slice blocked by another (a shared signing path, a verb it extends) queues behind it; the epic's Definition-of-Done test suite (if the breakdown created one) starts in wave 1 as skipped/todo tests and becomes the progress meter — each merged fix flips one live.
 
+**Record the order on the issues, not only in the plan.** Do it when the issues are created, and again whenever the order changes. When it changes, first remove the old links (`gh issue edit {N} --remove-blocked-by {M}`) and their `Order only:` lines:
+
+1. Give each issue the tracker's own "blocked by" link to every issue it waits for. On GitHub: `gh issue edit {N} --add-blocked-by {M}`.
+2. Where the wait is for order alone (rules 1 and 2: the later slice needs nothing the earlier one builds), keep the link and add a line to the later issue's body: `Order only: #12, same file.` A link without that line means a real need (rule 3).
+3. Read the links back: `gh api repos/{owner}/{repo}/issues/{N}/dependencies/blocked_by --jq '.[].html_url'`. They must match the wave plan, and no issue may wait for itself through others.
+4. Write the longest chain of waiting issues into the wave plan, with its order-only steps marked. Those are the steps a different slicing could remove.
+
 Name the **holds** in the wave plan itself: infrastructure standups, production deploys, live-config edits, posture flips — anything that stays with the principal, listed so no executor "helpfully" does it.
 
 ## Phase 4 — Execute: hand the waves to the dev loop
