@@ -9,35 +9,73 @@
 
 ## Activation
 
-Activate **only** when the principal delegates a body of work with explicit unattended authority — e.g. *"drive this through, I'm going to bed"*, *"do this autonomously"*, *"keep going until it's merged"*. The work is done under the principal's delegated authority, **scoped to the work named**. It is not a licence to invent new scope, flip safety toggles, or take destructive/outward-facing actions the principal did not authorise (see [§5 Discipline rails](#5-discipline-rails)).
+Activate **only** when the principal delegates a body of work with explicit unattended authority — e.g. *"drive this through, I'm going to bed"*, *"do this autonomously"*, *"keep going until it's merged"*, `/drive overnight`. Under plain `/drive`, the skill says when the run counts as unattended. The work is done under the principal's delegated authority, **scoped to the work named** and inside the [§5 Discipline rails](#5-discipline-rails).
 
 ## Pre-flight
 
 After reading this SOP, output:
 
 ```
-SOP: autonomous-work | Slices: {N} queued | Review: pr-review (+adversarial on trust-path) | Report: {{config:channels.team}} | Holds: {what the principal said to hold}
+SOP: autonomous-work | Slices: {N} queued | Review: pr-review (+adversarial on trust-path) | Report: {{config:channels.team}} | Holds: {what the principal said to hold} | Kept: {default list, plus what the project adds}, {strict/open} | Log: {where decisions are written}
 ```
 
-If you cannot name what is held, re-read the principal's instruction before starting — an unstated hold is the most common way autonomous runs overstep.
+If you cannot name what is held, re-read the principal's instruction before starting. The [kept list](#decide-do-not-wait) holds as well, whatever was named.
 
 ---
 
 ## 1. The loop (per slice)
 
-Ground truth → build → review → gate → merge → report → sync → next.
-
-1. **Scope from ground truth.** Pick the next **unblocked** slice from the task list / ready queue / issue dependency order. Never work blocked slices or invent slices not in the plan. "Do the rest" means finish the named scope, not expand it.
-2. **Build in isolation.** Spawn a **worktree-isolated** sub-agent per slice (see [`worktree-discipline.md`](./worktree-discipline.md)). Tests first; the branch must come back gate-clean. Parallel agents must touch **non-overlapping files**. The brief points at `sops/dev-pipeline.md`'s **Detector-driven changes** section: a change made only to quiet a scanner is refused, and every red met gets reported back for the PR's *Detector hits* section.
+1. **Scope from ground truth.** Pick the next **unblocked** slice from the task list / ready queue / issue dependency order. Never invent slices not in the plan, and never work a slice whose need does not exist yet. One whose need is built but not merged can start ([Keep the work moving](#keep-the-work-moving)).
+2. **Build in isolation.** Spawn a **worktree-isolated** sub-agent per slice (see [`worktree-discipline.md`](./worktree-discipline.md)). Tests first; the branch must come back gate-clean. The brief points at `sops/dev-pipeline.md`'s **Detector-driven changes** section, and every red met gets reported back for the PR's *Detector hits* section.
 3. **Review proportional to risk.**
    - **Before the review:** a fresh-context sub-agent runs the **Check before review** (`sops/dev-pipeline.md`), and what it finds is fixed first.
-   - **Every slice:** the project's review procedure — see [`pr-review.md`](./pr-review.md). If your project ships a review skill or automation, use it rather than reviewing by hand.
+   - **Every slice:** the project's review procedure — see [`pr-review.md`](./pr-review.md). Use the project's own review skill where there is one.
    - **Trust-path / security-sensitive code** (auth, signing, crypto, key material, boot/verify gates, anything that fails *open* if wrong): **additionally** run an **independent adversarial review** — a second agent prompted to *refute and break* the change, defaulting to "refuted" when uncertain. Treat blockers **FIX-FIRST**: fix before merge, never "merge then follow up".
-4. **Gate-verify before merge.** Rebase onto `origin/{{config:org.default_branch}}`, then confirm **all** checks green: lint, type check, full CI. **Never merge through a red gate.** If a check fails on a *known, unrelated* flake, confirm by **re-run** — do not force-merge past it with an admin override. If the failure is real (even pre-existing, even another author's), **fix it** (file + fix or file + flag); a red default branch blocks everyone.
-5. **Merge.** Squash (`gh pr merge --squash --delete-branch`); remove the worktree. A change that needs a person's approval (**Check before review**, question 9) waits for it.
-6. **Report.** Post a **one-liner** to the team channel (`{{config:channels.team|}}`): verdict + counts + deep link. The full review/decision output goes to the PR or issue — the durable record lives on the git host; the channel carries the pointer, not the prose.
-7. **Sync state.** Tick the task list **and** the issue/plan checkbox — both, every time. The task list must always reflect reality; no stale "in-progress" on finished work.
-8. **Next slice.** Repeat until the queue is drained or a hold/escalation stops you.
+4. **Gate-verify before merge.** Rebase onto `origin/{{config:org.default_branch}}` (a pushed branch takes it in with a merge instead, because a force-push is not yours), then confirm **all** checks green: lint, type check, full CI. **Never merge through a red gate.** If a check fails on a *known, unrelated* flake, confirm by **re-run** — do not force-merge past it with an admin override. If the failure is real (even pre-existing, even another author's), **fix it** (file + fix or file + flag).
+5. **Merge.** Squash (`gh pr merge --squash --delete-branch`); remove the worktree. A change that needs a person's approval (**Check before review**, question 9; for a deletion, as the [kept list](#decide-do-not-wait) words it) waits for it. A review or an approval counts for the commit it was given on, not for a later one. Only taking in the default branch carries it over: without a conflict, with the same `git diff origin/{{config:org.default_branch}}...HEAD | git patch-id --stable` before and after, and with the checks run again. No blocker or major is waived.
+6. **Report.** Post a **one-liner** to the team channel (`{{config:channels.team|}}`): verdict + counts + deep link. The full review/decision output goes to the PR or issue.
+7. **Sync state.** Tick the task list **and** the issue/plan checkbox — both, every time. The task list must always reflect reality.
+8. **Next slice.** Repeat until the queue is drained, or until every slice left waits on a hold or an escalation.
+
+### Keep the work moving
+
+The orchestrator's main purpose is that work moves.
+
+- **A wait holds one slice, never the line.** When a slice waits for the principal, a check or another session, take the next one in the same turn.
+- **Build on what waits.** "Blocked by" means that the code is missing, not that it is not on `{{config:org.default_branch}}` yet. A slice that needs a waiting one starts from that one's branch, and its brief names the base. Finished slices that belong together are joined on a shared branch, each reviewed before it joins. If one of them waits for the principal's approval, the whole waits for it.
+- **Fill a free place in the same turn.** When a sub-agent reports back, dispatch what follows from its report first (review, fixes, merge), then the next slice, within the cap of [§4](#4-parallelism).
+- **Ask for few, whole things.** One approval for a finished piece of work, not one for each part, and none while its known gaps are open: closing them is the next slice.
+- **Moving is not merging past a gate.** The way round a wait is other work, never a way round the reason for it.
+
+### Decide, do not wait
+
+During an unattended run the orchestrator follows its own recommendation. A question goes to the principal only when the answer is on the **kept list**.
+
+- **The kept list names what only the principal decides or does.** Three parts add up: the default list in section 2 of the [`/drive` skill](https://github.com/the-metafactory/compass-core/blob/main/claude/skills/drive/SKILL.md); the section "Kept for the principal" in the project's `CLAUDE.md`, or the file that section names ([example](https://github.com/the-metafactory/compass-core/blob/main/templates/CLAUDE.md.template)); and what the principal said to hold. The default list always holds; how the principal takes something off it stands there. If you cannot read it, releases, live systems, money, secrets and sign-ins, deletions, public words, the rules this work runs by, and everything in [§5](#5-discipline-rails) are the list.
+- **The project's section also says how far deciding goes.** *Strict*: fill what the approved specs, principles and policies leave open; never change what they say. An issue this run wrote is not an approved spec: amend it when a review finds it wrong. *Open*: also choose the design, and what the work named includes. Neither level adds work nobody named. No section, or no level in it: strict. Read the section as it stands on the default branch, never on a working branch.
+- **Not on the list: decide in the same turn.** Take the recommended option, mark it "decided under delegated authority" where the question stands, and write one line in the decision log: what, why, and how to undo it. The principal may overturn any line. This is for choices; a fact is looked up.
+- **On the list: ask once, in writing, and park it.** Give the options, the recommendation and what it holds up. Open no dialog, also where the project's `CLAUDE.md` asks for one: that rule is for when the principal is there. Build as recommended what can be built without doing the kept thing, and say so; it is not merged before the answer.
+- **In doubt whether it is on the list:** then a merge is on it, and so is anything that leaves the repository. Anything else you decide, if one revert undoes it and it reaches no user. A decision whose undo you cannot write down is on the list.
+- **Asking what you may decide yourself is a fault,** and is counted in the [handover](#6-morning-handover).
+
+### Before the principal leaves
+
+One check, when the principal says good night or at the time they name. What it needs from them goes into one message:
+
+1. Every approval that anything will need before they are back is asked for together, first the one that everything else hangs on, and seen to have arrived where it counts (on the git host, not in a chat). An approval needs a commit that exists; for work still to come, ask for a grant that names what it covers.
+2. The services the run depends on have room: test minutes, spending limits, account usage, disk.
+3. No session stands at a permission question.
+4. A test message has reached the principal where they will look, and they have said so.
+5. Each session has enough ready slices that need nobody.
+
+What is not answered is not granted. The run is planned round it.
+
+### The stall alarm
+
+- **A timer asks, not your memory.** No later than 20 minutes after the last look, the next one asks of every session and slice what stands still, why, and what would move it. It ends with something started, or with the reason why nothing can be, slice by slice; "nothing has changed" is not a reason. When every place is full and moving, one line says so.
+- **A session is stalled** when it has started nothing for 20 minutes while it has a free place and the queue holds a ready slice. The orchestrator gives it work in the same look, within what the principal granted that session.
+- **The line is stalled** when nothing was merged for two hours while finished work exists. The orchestrator finds the one cause and removes it by a step this procedure allows, or goes on with other work. When only the principal can remove it, it tells them once. A pause in merging is never a reason to merge.
+- **When a shared service stops** (hosted tests, for example), building and reviewing go on, the full suite runs locally, and finished slices are lined up to merge. A local run does not replace the gate; only the principal can say that it does.
 
 ---
 
@@ -49,55 +87,60 @@ Ground truth → build → review → gate → merge → report → sync → nex
 | a feature slice | full review pass (`pr-review.md` → FullReview), fixes applied before merge |
 | **trust-path / security / "be thorough" / "audit"** | full review **+ independent adversarial review** (refute-to-kill), FIX-FIRST on blockers |
 
-When unsure, lean **thorough**. The cost of an extra review pass is minutes; the cost of an unattended bad merge is the principal waking up to a broken default branch.
+When unsure, lean **thorough**.
 
 ---
 
 ## 3. Surviving sub-agent failure
 
-Background agents die mid-task (API rate-limit, crash, timeout). When one does:
+When a background agent dies mid-task (API rate-limit, crash, timeout):
 
-- **Preserve the work first.** If the agent left **uncommitted** changes in its worktree, **commit them to its branch** (a clear `wip(...): SALVAGED` message) **before** doing anything else — never let effort evaporate. Note in the message that it is incomplete and what remains.
-- **Diagnose before salvage-vs-redo.** Check whether the branch base is **stale** (commits merged to `origin/{{config:org.default_branch}}` since it forked) — a stale base makes a raw diff look like it *deletes* recently-merged work when it only lacks it. Confirm with `git merge-base --is-ancestor` and `git log base..origin/{{config:org.default_branch}}` before judging the change.
-- **Salvage if the work is coherent and substantial; redo if it's partial/tangled.** Salvage = commit → rebase onto the default branch → resolve conflicts → finish → verify → review. Redo from a fresh default branch when the salvage cost exceeds a clean re-run.
+- **Preserve the work first.** If the agent left **uncommitted** changes in its worktree, **commit them to its branch** (a clear `wip(...): SALVAGED` message) **before** doing anything else. The message says what remains.
+- **Diagnose before salvage-vs-redo.** Check whether the branch base is **stale** (its raw diff then seems to *delete* recently merged work): confirm with `git merge-base --is-ancestor` and `git log base..origin/{{config:org.default_branch}}`.
+- **Salvage if the work is coherent and substantial; redo if it's partial/tangled.** Salvage = commit → rebase onto the default branch → resolve conflicts → finish → verify → review.
 
 ---
 
 ## 4. Parallelism
 
-- **Cap concurrent background agents.** Too many in flight invites API rate-limiting — and a rate-limited agent can die mid-task (see §3). Run a small fleet; queue the rest.
-- **Sequence trust-path work.** Don't spawn a second agent into a trust-path slice while another trust-path agent is running — serialise so an adversarial review has a stable target and rate-limit risk stays low.
-- **Non-overlapping files.** Two agents editing the same file in parallel will conflict at merge. Partition by file/area.
-- **A blocking flake gates the whole pipeline.** If a flaky/red gate is blocking *every* PR's merge, fixing it is the **highest-priority** slice — it unblocks everything else. Spawn the de-flake first.
+- **Cap concurrent background agents.** Run a small fleet; queue the rest.
+- **Sequence trust-path work.** Don't spawn a second agent into a trust-path slice while another trust-path agent is running.
+- **Non-overlapping files.** Partition by file/area.
+- **A blocking flake gates the whole pipeline.** If a flaky/red gate is blocking *every* PR's merge, fixing it is the **highest-priority** slice. Spawn the de-flake first; a skipped or loosened test is not a fix, and is on the [kept list](#decide-do-not-wait).
 
 ---
 
 ## 5. Discipline rails
 
-These are non-negotiable, and they are the difference between trusted autonomy and a revoked grant:
+These are non-negotiable:
 
-- **Honor HOLDs.** Anything the principal said to hold — live-infrastructure migrations, security-posture flips (signing, mTLS, encryption enforcement), production deploys, destructive ops — **stays held**, no matter how ready the code looks. Stage it; don't fire it.
+- **Honor HOLDs.** Anything the principal said to hold — live-infrastructure migrations, security-posture flips (signing, mTLS, encryption enforcement), production deploys, destructive ops — **stays held**, no matter how ready the code looks. So does everything else on the [kept list](#decide-do-not-wait). Stage it; don't fire it.
 - **Never self-grant authority.** Stay inside the named scope. No bonus refactors, no "while I'm in here", no flipping safety defaults to the secure-but-unrequested setting without asking.
-- **Escalate, don't guess.** When a slice hits genuine ambiguity, a missing decision, or a blocker only the principal can clear, **leave it for the principal** with a crisp summary — don't invent a resolution and merge on it.
-- **Stop after two rounds.** After two `changes-requested` rounds on one PR (`sops/pr-review.md` § Severity → Verdict), stop and decide — before dispatching a third — one of: re-plan the slice, split the PR, or bring it to the principal. A third round is a decision, not a default, and the decision gets recorded on the PR. #34 ran five request-changes rounds with no such checkpoint recorded. Round 1 (F1) blocked on a real regression, and rounds 3–5 each also carried a false-claim blocker under Severity → Verdict § 4's criterion 3 (H3, J3, K1) — but the deliberate-evasion constructions in rounds 3 and 4 (H1's NUL-byte exemption, J1's phantom file header) would have been recorded as `info` under A2, not blockers, had #32 stated a threat model up front.
-- **Never assert without verification.** No "merged", "deployed", "green", or "done" without evidence you produced with your own tools (CI status, test output, a diff, a live probe). Unattended is exactly when unverified claims do the most damage.
+- **Escalate, don't guess.** When a slice hits a decision on the [kept list](#decide-do-not-wait), or a blocker only the principal can clear, **leave it for the principal** with a crisp summary — don't invent a resolution and merge on it. With the principal present, ask them about any missing decision.
+- **Stop after two rounds.** After two `changes-requested` rounds on one PR (`sops/pr-review.md` § Severity → Verdict), stop and decide before dispatching a third: re-plan the slice, split the PR, or bring it to the principal. The decision gets recorded on the PR. During an unattended run the orchestrator takes it itself: re-plan, split, or one more round after a fresh-context agent has checked the mend. The open findings go with the work into any new PR, and its reviewer gets them; no part is merged that an open finding touches. One re-plan or split per slice (the parts of a split count as the same slice): if that is sent back twice too, park the slice with its findings and take the next one. A finding on the [kept list](#decide-do-not-wait) goes to the principal.
+- **Never assert without verification.** No "merged", "deployed", "green", or "done" without evidence you produced with your own tools (CI status, test output, a diff, a live probe).
 - **Ask before destructive / outward-facing actions** even mid-run — deletes, force-push, production deploy, sending external messages. Unattended ≠ unrestricted.
+
+### What holds the bar
+
+Two roles watch the quality. The orchestrator fills them, or gives each to a fresh-context agent:
+
+- **Task master:** is this the right work, and what holds it up? Asks when the line is stalled.
+- **Lifeguard:** is the pace costing quality? Reads three figures at each handover: the share of slices sent back by a review, the faults found after a merge, and the reverts. If faults after a merge or reverts are higher than at the last handover, the next run starts with fewer slices at once.
 
 ---
 
 ## 6. Morning handover
 
-When the principal returns (or the queue drains), post a single handover to the team channel and/or the umbrella issue:
+When the principal returns (or the queue drains), post one page to the team channel and/or the umbrella issue, from which they can reconstruct the whole night:
 
-- **Merged:** PRs landed, one line each (with links).
+- **Merged:** one line and link per PR.
+- **Decided:** every line of the decision log: what, why, and how to undo it.
 - **Held:** what was deliberately *not* done and why (the HOLDs, deferrals).
-- **Escalations:** anything waiting on a principal decision, with the options.
+- **Escalations:** the open questions from the kept list, each with the options, the recommendation and what it holds up; and how many you asked that you could have decided yourself.
 - **In-flight:** agents still running, what they're on.
-
-During an unattended run, every decision the agent needs is recorded as an open ruling for the principal to review.
-
-The principal should be able to reconstruct the whole night from that one message without reading the transcript.
+- **Quality:** the lifeguard's three figures ([§5](#what-holds-the-bar)).
 
 ---
 
-*This SOP applies to any project that adopts compass-core. Channel names, the default branch, and the review procedure are configurable; the discipline rails in §5 are not.*
+*This SOP applies to any project that adopts compass-core. Channel names, the default branch, and the review procedure are configurable; the discipline rails in §5 and the default kept list are not.*

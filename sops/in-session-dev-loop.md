@@ -61,6 +61,7 @@ The main session owns this. Don't outsource the diagnosis — outsource the *typ
 
 - **Gate-verify:** rebase onto `origin/{{config:org.default_branch}}`; lint, type check, and full CI green. **Never merge through a red gate**; never force past a real failure with an admin override. Re-run a *known* flake to confirm; **fix** a real one (even pre-existing).
 - **Merge** squash; delete the branch; remove the worktree.
+- **Keep the work moving** while anything waits, for the principal's nod too: see [`autonomous-work.md` §1](./autonomous-work.md#keep-the-work-moving).
 - **Deploy and live-infrastructure changes are a HOLD by default.** Build it, stage it, and *offer* it in the narrative — but a production deploy, running `{{config:versioning.deploy_command}}` against live environments, a security-posture flip, or any destructive/outward action waits for the principal's explicit nod unless they pre-authorised it. (See the rails.)
 
 ## 5. Narrate the process — the part that makes this worth doing
@@ -80,7 +81,7 @@ All of [`autonomous-work.md` §5](./autonomous-work.md#5-discipline-rails) apply
 
 - **The narrative cannot outrun the evidence.** Never post "shipped" / "green" / "deployed" before you've verified it with your own tools. A public unverified claim is the most expensive kind.
 - **A held action you *narrated as ready* is still held.** "Ready to deploy — your nod?" is the post. Running the deploy is not, until the nod arrives.
-- **Stop after two rounds** applies here too — see [`autonomous-work.md` § 5](./autonomous-work.md#5-discipline-rails): two `changes-requested` rounds on one PR and the main session decides (re-plan / split / bring to the principal) before dispatching a third fix.
+- **Stop after two rounds** applies here too — see [`autonomous-work.md` § 5](./autonomous-work.md#5-discipline-rails): two `changes-requested` rounds on one PR and the main session decides (re-plan / split / bring to the principal) before dispatching a third fix. What that section adds for unattended runs does not apply while the principal is present.
 
 ---
 
