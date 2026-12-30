@@ -52,6 +52,7 @@ The main session owns this. Don't outsource the diagnosis — outsource the *typ
 
 ## 3. Review with an *independent* sub-agent
 
+- **Before the review:** a fresh-context sub-agent runs the **Check before review** (`sops/dev-pipeline.md`), and what it finds is fixed first.
 - **Every change:** the project's review procedure ([`pr-review.md`](./pr-review.md)) run in a **fresh-context** sub-agent — unbiased precisely because it never saw the build.
 - **Trust-path / security-sensitive** (auth, signing, crypto, key material, boot/verify gates, message-bus or account configuration, anything that fails *open*): **additionally** an **adversarial** pass prompted to *refute and break*, defaulting to "refuted" when uncertain. Treat blockers **FIX-FIRST** — fix before merge, never "merge then follow up". Route the fix back through a sub-agent the same way.
 - This is where the loop earns the narrative in §5: when review catches a real bug *before* a live run, that catch is the story.

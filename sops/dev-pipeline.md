@@ -59,7 +59,7 @@ refactor: extract label parsing into shared util
 3. **Implement** — Write tests first, then code. Commit early, commit often.
 4. **Push** — `git push -u origin {{config:features.branch_pattern}}`
 5. **PR** — `gh pr create` with clear title and description. Link to the tracking issue.
-6. **Review** — Address feedback. Keep commits clean.
+6. **Review** — Run the **Check before review** below, then ask for the review. Address feedback. Keep commits clean.
 7. **Merge** — Squash or merge to the default branch. Delete the feature branch. For worktree-based work, follow the full cleanup procedure in [`sops/worktree-discipline.md`](./worktree-discipline.md#cleanup) (remove worktree → delete local branch → delete remote branch → sync primary worktree).
 8. **Version** — Bump `{{config:versioning.manifest}}`, commit, push, create release.
 
@@ -97,6 +97,28 @@ A check that recomputes the same function from the same inputs and compares the 
 - **#34 K1.** A "filter check" computed `matches.filter(s => !fromRealDiff(s)).length` against `matches.length - matches.filter(fromRealDiff).length` — both derived from the same predicate over the same array, so they agreed for *any* predicate, including one forced to reject everything. The fix: recompute the expected set as `runsToShingles(addedRuns) ∩ corpusHas` — the diff's own added lines, shingled and intersected with the same corpus lookup the control already exercises, not the added lines alone — before any filtering runs, and require the reported matches to equal it exactly.
 - **factory #277 Q1 / #280 V1.** Two ledger-tally reconciliation asserts each checked a count derived from `rows` against another value derived from those same `rows` — a bug that mis-tallied both the same way was invisible to either. The fix: reconcile against the reports actually *loaded* plus the receipt's own per-artboard digests, both available before any row is built, not against the rows the primary computation already produced.
 
+## Check before review
+
+Before a change goes to a reviewer, a **fresh-context** helper that wrote none of it goes through nine questions about it. This holds for every change that gets a review. It is meant to find plain faults early; it is not a review and replaces none.
+
+1. **Hand over three things, and no account of the build:** the diff with its PR text, the issue, and the questions below. A project with its own list of questions uses that list instead, and that list always keeps the question about a person's approval (question 9 below).
+2. **The helper answers every question** with `file:line`, with "nothing found" and what it tried, or with "does not apply" and why. It may search the repository.
+3. **The author fixes what it found before asking for the review.** Anything left open is named in the PR body, with the reason.
+4. **The PR body says it was done**, in one line (see **PR Body** below).
+5. **After a `changes-requested` review,** fix the findings, then run the check again over the whole diff before the next round.
+
+The questions:
+
+1. **Do the words claim more than the code does?** Take each sentence this change writes in the PR text, a comment, a test title, or the docs. Is it true of this commit?
+2. **Is it ahead of the agreed text, or behind it?** For each new refusal, message, state, and exception, name the sentence in the spec or the issue that asks for it. If there is none, stop and ask.
+3. **Can the same thing be written another way?** For each guard, write the input it should refuse in ten forms: extra whitespace, other letter case, `=` or a space, quotes, a name given twice, another file, a link. See each one refused.
+4. **What happens when the answer is empty, missing, refused, or cut short?** "Nothing found" must never read as "all is well".
+5. **Does a test hold each new guard?** Take the guards away one at a time. A test has to fail each time.
+6. **What if it stops halfway, and what does a second run do?** Look at each pair of steps with a crash between them.
+7. **Which older sentences does it make untrue?** Search the code, the docs, and the spec for the same thing said the old way.
+8. **Can a person follow the instructions?** Each step says what one sees, and what to do if one sees something else. No step quotes a message the program does not print.
+9. **Who decides?** If the change deletes something, opens access, or loosens a guard, a check, or an alarm, the first line of the PR body says that a person has to approve it.
+
 ## PR Body
 
 If the repo has a PR template, it carries these sections. Otherwise this list is the source.
@@ -105,6 +127,7 @@ Every PR body includes:
 
 - **Summary** — what changed and why.
 - **Test plan** — how it was verified: commands run, gates passed.
+- **Check before review** — one line: how many findings the check had and how many are fixed, e.g. `Check before review: 4 found, 4 fixed`.
 - **Detector hits** — every red a detector produced during the work, each listed with its resolution letter (a/b/c) from **Detector-driven changes** above. `None` is a valid entry when nothing fired. A hit the diff shows evidence of that this section omits is itself a review finding (`sops/pr-review.md`).
 
 Example entry:
