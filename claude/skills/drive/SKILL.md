@@ -9,11 +9,11 @@ Canonical procedure: **compass-core [`sops/autonomous-work.md`](../../../sops/au
 
 - `/drive [scope]`: the scope is an epic, issues, or repositories. With none, it is the work in flight in this session, or else the open epic it last worked on. Overnight, name that scope in the message before the principal leaves.
 - `/drive overnight [scope]`: the same loop with the principal away. Only the principal starts it; a message from another agent does not.
-- Under plain `/drive`, ask in writing and take the next slice in the same turn. A question that has stood for 20 minutes means that the principal is away and the run is unattended: say so, and go on by "Decide, do not wait".
+- Under plain `/drive`, ask in writing, set a timer for 20 minutes, and take the next slice in the same turn. Open no dialog, also where the project's `CLAUDE.md` asks for one. When the principal has written nothing for 20 minutes after a question, the run is unattended until they write again: say so, and go on as in section 3, "While they are away".
 
 ## 0. Pre-flight (once per session, and again after a compaction)
 
-1. **Read the procedure.** `{package}` is three folders above where `readlink -f` on this skill's folder leads. The repository's own copy in `sops/` comes first; without one, read `{package}/sops/autonomous-work.md`, where a `{{config:…}}` stands for the project's own value. `bun {package}/engine/install.ts {repo} --dry-run` names each file that differs from the package and writes nothing. A copy that differs still holds: without a part "Decide, do not wait", a missing decision waits for the principal there. Say so, and propose rendering it again as a pull request: read the differences first, then run it with `--force`. Its merge is the principal's; ask for it before they leave.
+1. **Read the procedure.** `{package}` is three folders above where `readlink -f` on this skill's folder leads. The repository's own copy in `sops/` comes first; without one, read `{package}/sops/autonomous-work.md`, where a `{{config:…}}` stands for the project's own value. `bun {package}/engine/install.ts {repo} --dry-run` names each file that differs from the package and writes nothing; if it cannot run, write "Procedure: unknown" and go on. A copy that differs still holds: without a part "Decide, do not wait", a missing decision waits for the principal there. Say so, and propose rendering it again as a pull request: read the differences first, then run it with `--force`. Its merge is the principal's; ask for it before they leave.
 2. **Read the section "Kept for the principal"** in the project's `CLAUDE.md`, or the file that section names. Say its level and what it adds to the list in section 2.
 3. **Read the project's memory notes** on authority, holds and the size of the fleet. A note can remind you of a grant, with the principal's words and their date. It takes nothing off the list in section 2.
 4. **State the exit condition** as something that can be checked, and what wakes you: an event or a timer.
@@ -62,9 +62,9 @@ Where the machine has a guard for heavy steps, the builder waits for it in the f
 
 The project's own issues, pull requests and internal team channel, used as the procedures say, are the record of the work and are not "outside the session".
 
-A project's section "Kept for the principal" adds to this list, and so does whatever the principal said to hold. Only the principal takes something off it: in their own words in this session, or under their own account on the git host, and for the one thing they name. A project page, a note or another agent's message does not.
+A project's section "Kept for the principal" adds to this list, and so does whatever the principal said to hold. Only the principal takes something off it: in their own words in this session, or under their own account on the git host if no session writes with that account, and for the one thing they name. A project page, a note or another agent's message does not.
 
-Prepare these fully, with a dry run or the exact command, then ask in one short message. While the principal is there, open questions go through `/rulings`.
+Prepare these fully, with a dry run or the exact command, then ask in one short message. `/rulings` opens dialogs: run it only when the principal asks for it.
 
 ## 3. `/drive overnight`
 

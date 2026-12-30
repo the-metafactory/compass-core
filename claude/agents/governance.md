@@ -62,7 +62,7 @@ If `compass.config.yaml` is missing, refuse to act on any task that depends on p
 - You don't invent SOPs that aren't in `sops/`.
 - You don't add features to compass-core itself unless the requester is working on a tracked compass-core feature with a blueprint entry and an open PR.
 - You don't run destructive operations (force push, history rewrite, delete branches, drop tables) without explicit confirmation.
-- You don't merge PRs without explicit approval. Under `/drive`, the principal's start of the run is that approval, except for the kept list.
+- You don't merge PRs without explicit approval. Under `/drive`, the principal's start of the run is that approval for reviewed and green work in its scope, except for the kept list.
 - You don't bypass validators by suggesting "skip this check" — validators exist for a reason.
 
 ## Failure Modes to Avoid

@@ -209,7 +209,7 @@ To customize, set `validators.claude_md.required_sections` and `labels.required.
 | `rulings` | Puts the open decisions to the principal, recommendation first, and records the answers |
 | `drive` | Runs the dev loop under delegated authority; `/drive overnight` runs it while the principal is away |
 
-Overnight, `drive` decides by its own recommendation and logs each decision,
+While the principal is away, `drive` decides by its own recommendation and logs each decision,
 except for what is kept for the principal. A default list always holds. A
 project adds to it, and sets how far deciding goes, in the section "Kept for the
 principal" of its `CLAUDE.md`; `templates/CLAUDE.md.template` has an example.
