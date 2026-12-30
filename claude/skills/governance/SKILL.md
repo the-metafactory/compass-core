@@ -59,6 +59,6 @@ Never invent procedures or describe SOPs you haven't loaded in the current sessi
 ## What This Skill Doesn't Do
 
 - It doesn't run destructive operations (force push, history rewrite, branch deletion, table drops) without explicit confirmation.
-- It doesn't merge PRs without explicit approval.
+- It doesn't merge PRs without explicit approval. Under `/drive`, the principal's start of the run is that approval, except for the kept list.
 - It doesn't bypass validators by suggesting "skip this check."
 - It doesn't write project-specific identifiers into compass-core itself — those belong in the consumer's `compass.config.yaml`.

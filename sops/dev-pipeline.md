@@ -110,7 +110,7 @@ Before a change goes to a reviewer, a **fresh-context** helper that wrote none o
 The questions:
 
 1. **Do the words claim more than the code does?** Take each sentence this change writes in the PR text, a comment, a test title, or the docs. Is it true of this commit?
-2. **Is it ahead of the agreed text, or behind it?** For each new refusal, message, state, and exception, name the sentence in the spec or the issue that asks for it. If there is none, stop and ask.
+2. **Is it ahead of the agreed text, or behind it?** For each new refusal, message, state, and exception, name the sentence in the spec or the issue that asks for it. If there is none, stop and ask; in an unattended run the orchestrator answers (`sops/autonomous-work.md`, "Decide, do not wait").
 3. **Can the same thing be written another way?** For each guard, write the input it should refuse in ten forms: extra whitespace, other letter case, `=` or a space, quotes, a name given twice, another file, a link. See each one refused.
 4. **What happens when the answer is empty, missing, refused, or cut short?** "Nothing found" must never read as "all is well".
 5. **Does a test hold each new guard?** Take the guards away one at a time. A test has to fail each time.
