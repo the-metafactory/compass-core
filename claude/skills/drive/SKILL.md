@@ -42,7 +42,7 @@ One slice is one issue and one pull request. The steps are `autonomous-work.md` 
 7. **Deploy staging**, if the principal granted it: by the project's own workflow or runbook, with additive migrations first.
 8. **Tidy.** Remove a merged worktree after checking that nothing in it is uncommitted.
 
-A builder, a reviewer or a worker session never asks the principal itself: it hands the question up to you, and what is not yours to decide you ask in the one place that holds every open question ([`autonomous-work.md` §5](../../../sops/autonomous-work.md#5-discipline-rails), "Escalate up, ask in one place"). At every regular look, ask every worker: "What waits for the principal?"
+A builder, a reviewer or a worker session never asks the principal itself: it hands the question up to you, and what is not yours to decide you ask in the one place that holds every open question ([`autonomous-work.md` §5](../../../sops/autonomous-work.md#5-discipline-rails), "Escalate up, ask in one place"). For each new ask you send the principal one direct message, as the rail below that one says. At every regular look, ask every worker: "What waits for the principal?"
 
 Where the machine has a guard for heavy steps, the builder waits for it in the foreground. The orchestrator starts none itself: a timer fires only while its session is idle.
 
