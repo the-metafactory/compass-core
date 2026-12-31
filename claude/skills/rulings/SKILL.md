@@ -32,7 +32,8 @@ After each page, before the next:
 
 - Post each answer where its question lives (the issue or epic comment that asked it), one short comment per issue: `Ruled by <principal>, <date>: Q<n> <answer>` and, where it differs from what is built, what will change and which issue carries the change.
 - Append one row per page to the run's decision trail, if the session keeps one.
-- Update the task list: close answered items; open a task for every answer that needs a code change.
+- **Take the answer down through the layers before any code task.** Where the project keeps layers above its code (such as principles, policies, decisions, standards, specs), go through them from the top, one line for each: `changes: <what>` or `nothing, because <why>`, in the same comment as the answer. The first work ordered is the decision record and the spec text; a code task waits until that text is approved. Where a project has no such layers, skip this step. This holds for a ruling given in chat too, not only through the wizard.
+- Update the task list: close answered items; open a task for every answer that needs a code change. Where the step above applies, the tasks for the record and the spec text come first, and the code task is marked as waiting for the approved text.
 - If an answer changes something already built, say so plainly in the next message, with the follow-up it needs.
 
 ## 4. Finish
