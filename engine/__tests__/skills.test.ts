@@ -96,6 +96,7 @@ describe("/drive points at the procedure", () => {
   test("the default kept list is whole", () => {
     const KEPT = [
       /^- releases/i, /live deploys/i, /live migrations/i,
+      /freeze on merging/i,
       /person's approval/i, /loosens/i, /opens access/i,
       /rules this work runs by/i, /branch rules/i,
       /secret/i, /credential/i,

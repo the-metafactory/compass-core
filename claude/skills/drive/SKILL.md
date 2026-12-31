@@ -51,6 +51,7 @@ Where the machine has a guard for heavy steps, the builder waits for it in the f
 `/drive` grants one thing: to build, have reviewed, and merge what is reviewed and green, inside the scope named. What else the principal granted is done without asking. While they are away, every other choice is decided by the procedure ("Decide, do not wait"). This list is outside all of that, in every project:
 
 - releases with their version bump, live deploys and live migrations, also when a merge or a push sets them off. Live is whatever real users reach or whatever holds their data, by any name;
+- a freeze on merging, in a repository or for a line of work;
 - a merge where the repository asks for a person's approval, or where the change opens access, loosens a control, a guard, a check or an alarm (skipping a test counts), or deletes something people use or rely on (code that the same change replaces does not count);
 - the rules this work runs by: the section "Kept for the principal" and the file it names, the procedures in `sops/`, this skill, branch rules and permission settings;
 - every secret, key, sign-in and new credential, and any new way in;
@@ -78,6 +79,6 @@ Prepare these fully, with a dry run or the exact command, then ask in one short 
 
 ## 4. Reporting
 
-- Report at milestones only: a merge, a staging deploy, a finding that changes the plan, a blocker. Lead with the outcome.
+- Report at milestones only: a merge, a staging deploy, a finding that changes the plan, a blocker, a stalled line. Lead with the outcome.
 - Show every number with its command and exit code. Say plainly what failed or was skipped.
 - Before stopping, post the handover, measured against the exit condition.
