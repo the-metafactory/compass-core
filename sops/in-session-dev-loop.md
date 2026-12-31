@@ -61,7 +61,7 @@ The main session owns this. Don't outsource the diagnosis — outsource the *typ
 
 - **Gate-verify:** rebase onto `origin/{{config:org.default_branch}}`; lint, type check, and full CI green. **Never merge through a red gate**; never force past a real failure with an admin override. Re-run a *known* flake to confirm; **fix** a real one (even pre-existing).
 - **Merge** squash; delete the branch; remove the worktree.
-- **Keep the work moving** while anything waits, for the principal's nod too: see [`autonomous-work.md` §1](./autonomous-work.md#keep-the-work-moving).
+- **Keep the work moving** while anything waits, for the principal's nod too: see [`autonomous-work.md` §1](./autonomous-work.md#keep-the-work-moving). No freeze on merging without the principal, and a stalled line is told to them at once: see [the stall alarm](./autonomous-work.md#the-stall-alarm).
 - **Deploy and live-infrastructure changes are a HOLD by default.** Build it, stage it, and *offer* it in the narrative — but a production deploy, running `{{config:versioning.deploy_command}}` against live environments, a security-posture flip, or any destructive/outward action waits for the principal's explicit nod unless they pre-authorised it. (See the rails.)
 
 ## 5. Narrate the process — the part that makes this worth doing
