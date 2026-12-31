@@ -152,7 +152,7 @@ const SOURCE_PIN_CHECK_WORKFLOW = join(
  * workflow file and read what changed, which is the upgrade path the workflow
  * header describes.
  */
-const ENGINE_REF = "5a6a9b50f957b4bf6b0291720ab0d8b6243f5db5";
+const ENGINE_REF = "d23793df16261f96e73ca2bf04d386a1639c6d2c";
 
 /** Substituted into the workflow template at install time. */
 const TEMPLATE_VALUES: Record<string, string> = {

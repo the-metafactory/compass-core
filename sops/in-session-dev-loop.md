@@ -61,7 +61,7 @@ The main session owns this. Don't outsource the diagnosis — outsource the *typ
 
 - **Gate-verify:** rebase onto `origin/{{config:org.default_branch}}`; lint, type check, and full CI green. **Never merge through a red gate**; never force past a real failure with an admin override. Re-run a *known* flake to confirm; **fix** a real one (even pre-existing).
 - **Merge** squash; delete the branch; remove the worktree.
-- **Keep the work moving** while anything waits, for the principal's nod too: see [`autonomous-work.md` §1](./autonomous-work.md#keep-the-work-moving).
+- **Keep the work moving** while anything waits, for the principal's nod too: see [`autonomous-work.md` §1](./autonomous-work.md#keep-the-work-moving). No freeze on merging without the principal, and a stalled line is told to them at once: see [the stall alarm](./autonomous-work.md#the-stall-alarm).
 - **Deploy and live-infrastructure changes are a HOLD by default.** Build it, stage it, and *offer* it in the narrative — but a production deploy, running `{{config:versioning.deploy_command}}` against live environments, a security-posture flip, or any destructive/outward action waits for the principal's explicit nod unless they pre-authorised it. (See the rails.)
 
 ## 5. Narrate the process — the part that makes this worth doing
@@ -77,7 +77,7 @@ The running, honest narrative to the team channel is a **first-class deliverable
 
 ## 6. Discipline rails
 
-All of [`autonomous-work.md` §5](./autonomous-work.md#5-discipline-rails) apply unchanged — **honor HOLDs, never self-grant authority, escalate don't guess, stop after two rounds, never assert without verification, ask before destructive/outward-facing actions.** Three carry extra weight here because the loop is fast and public:
+All of [`autonomous-work.md` §5](./autonomous-work.md#5-discipline-rails) apply unchanged — **honor HOLDs, never self-grant authority, escalate don't guess, escalate up and ask in one place, one direct message for each new ask, stop after two rounds, never assert without verification, ask before destructive/outward-facing actions.** Three carry extra weight here because the loop is fast and public:
 
 - **The narrative cannot outrun the evidence.** Never post "shipped" / "green" / "deployed" before you've verified it with your own tools. A public unverified claim is the most expensive kind.
 - **A held action you *narrated as ready* is still held.** "Ready to deploy — your nod?" is the post. Running the deploy is not, until the nod arrives.
